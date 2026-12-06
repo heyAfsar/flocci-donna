@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flocci Donna - AI Google Meet Attendee with Six Lenses &amp; Cross-Meeting Memory</title>
+  <meta name="description" content="Flocci Donna joins Google Meet automatically, records A/V cleanly, and writes two-pass reports across six analytical lenses with cross-meeting memory of open commitments.">
+  <link rel="canonical" href="https://heyafsar.github.io/flocci-donna/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#faf9f6">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flocci Technologies">
+  <meta property="og:title" content="Flocci Donna - You take the meeting. Donna takes the room.">
+  <meta property="og:description" content="AI Google Meet attendee with per-occurrence attend/skip control, two-pass synthesis, cross-meeting commitment memory, and six analytical lenses.">
+  <meta property="og:url" content="https://heyafsar.github.io/flocci-donna/">
+  <meta property="og:image" content="https://heyafsar.github.io/flocci-donna/cover.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flocci Donna - You take the meeting. Donna takes the room.">
+  <meta name="twitter:description" content="Two-pass AI meeting attendee for Google Meet with six lenses (Boardroom, Architect, Facilitator, Delivery Desk, Mentor, Dealmaker) and cross-meeting memory.">
+  <meta name="twitter:image" content="https://heyafsar.github.io/flocci-donna/cover.png">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Flocci Technologies",
+        "url": "https://flocci.in",
+        "sameAs": ["https://github.com/heyAfsar"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Flocci Donna",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://donna.flocci.in",
+        "description": "AI meeting attendee for Google Meet with per-occurrence calendar overrides, two-pass fact extraction and synthesis, cross-meeting commitment memory, six analytical lenses, and revocable share links.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://account.flocci.in/plans"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flocci Technologies",
+          "url": "https://flocci.in"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Flocci Donna's cross-meeting memory work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before writing your report, Donna pulls up to 30 open commitments and unresolved questions from your last 5 meetings so lingering blockers and unkept promises surface in the new debrief."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I re-analyze a past meeting through a different lens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because Pass 1 facts and the full transcript are preserved, you can re-run Pass 2 on any archived meeting through Boardroom, Architect, Facilitator, Delivery Desk, Mentor, or Dealmaker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I be charged twice if I click Send Donna now on a scheduled meeting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Scheduled auto-joins and manual Send Donna now dispatches share the same occurrence-scoped key, so you are never double-charged for the same meeting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --ink: #171717;
+      --ink-muted: #525252;
+      --border: #e5e2da;
+      --accent: #334155;
+      --accent-soft: #f1f5f9;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 249, 246, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { text-decoration: none; opacity: 0.92; }
+    .hero { padding: 48px 0 32px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      max-width: 720px;
+      margin: 0 0 24px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .media-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(23, 23, 23, 0.05);
+    }
+    .media-frame img { display: block; width: 100%; height: auto; }
+    section { padding: 42px 0; border-top: 1px solid var(--border); }
+    h2 {
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 1.1rem; margin: 0 0 8px; }
+    p { margin: 0 0 14px; color: var(--ink-muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .story-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .story-time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://donna.flocci.in">Flocci Donna</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#storyboard">Storyboard</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#ecosystem">Flocci Ecosystem</a>
+        <a href="#compare">Comparison</a>
+        <a href="https://account.flocci.in/plans">Plans</a>
+        <a class="btn btn-primary" href="https://donna.flocci.in">Open App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <span class="eyebrow">AI Meeting Attendee</span>
+      <h1>You take the meeting. Donna takes the room.</h1>
+      <p class="lead">
+        Flocci Donna joins your Google Meet calls automatically, records audio and video cleanly, and delivers two-pass reports through six analytical lenses with cross-meeting memory of open commitments.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://donna.flocci.in">Launch Flocci Donna</a>
+        <a class="btn" href="https://account.flocci.in/plans">Start Free (1,000 Founders Credits)</a>
+        <a class="btn" href="https://flocci.in">Explore Flocci Ecosystem</a>
+      </div>
+      <div class="media-frame">
+        <img src="cover.png" alt="Flocci Donna cover preview">
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <h2>A Day Inside Flocci Donna</h2>
+      <p>
+        Most AI note-takers treat every call like it happened in a vacuum, forgetting what was promised last week and forcing the same bland summary on an architecture review and a sales pitch.
+      </p>
+      <div class="story-step">
+        <div class="story-time">8:45 AM - Control your Agenda</div>
+        <p>Toggle <code>skip</code> on a casual coffee chat, keep <code>attend</code> on your architecture review and customer demo, or click <strong>Send Donna now</strong> on an ad-hoc call. Occurrence-scoped deduplication guarantees you are never charged twice.</p>
+      </div>
+      <div class="story-step">
+        <div class="story-time">10:00 AM - Two-Pass Synthesis with Cross-Meeting Memory</div>
+        <p>Donna joins Google Meet, attributes speakers, extracts structured facts in Pass 1, pulls up to 30 open commitments and open questions from your last 5 meetings, and writes your Architect debrief opening with <strong>Donna's Take</strong> and closing with <strong>Follow-Up (Donna's Orders)</strong>.</p>
+      </div>
+      <div class="story-step">
+        <div class="story-time">2:00 PM - Switch Lenses on Demand</div>
+        <p>Your customer demo runs through the <strong>Dealmaker</strong> lens to highlight buyer objections and next steps. Later, click <strong>Re-analyze</strong> on the archived meeting to read the exact same call through <strong>Delivery Desk</strong>.</p>
+      </div>
+      <div class="story-step">
+        <div class="story-time">4:30 PM - Share &amp; Promote to Flocci Projects</div>
+        <p>Mint a revocable branded share link, export a clean PDF or Markdown report, and promote accepted commitments straight into Flocci Projects with full source receipts.</p>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2>Customer-Facing Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Per-Occurrence Agenda Control</h3>
+          <p>Sync Google Calendar or ICS feeds, override auto-join with per-meeting <code>attend</code> / <code>skip</code> choices, or dispatch manually with Send Donna Now.</p>
+        </div>
+        <div class="card">
+          <h3>Clean A/V &amp; Timestamped Transcripts</h3>
+          <p>Automated Google Meet attendance with speaker-attributed transcripts, toggleable timestamps, one-click copy, and <code>.txt</code> download.</p>
+        </div>
+        <div class="card">
+          <h3>Cross-Meeting Commitment Memory</h3>
+          <p>Pulls up to 30 open commitments and unresolved questions from your last 5 meetings directly into every new report.</p>
+        </div>
+        <div class="card">
+          <h3>Six Analytical Lenses</h3>
+          <p>Boardroom, Architect, Facilitator, Delivery Desk, Mentor, and Dealmaker, with on-demand re-analysis of any archived meeting.</p>
+        </div>
+        <div class="card">
+          <h3>Revocable Share Links &amp; Exports</h3>
+          <p>Share live-updating branded report pages outside the login wall, send teaser emails, or export clean PDF and Markdown files.</p>
+        </div>
+        <div class="card">
+          <h3>Confirmed Follow-Ups to Projects</h3>
+          <p>Explicitly accept extracted undertakings and push sourced, editable follow-up tasks straight into <a href="https://projects.flocci.in">Flocci Projects</a>.</p>
+        </div>
+      </div>
+      <div class="media-frame" style="margin-top: 24px;">
+        <img src="hero.png" alt="Flocci Donna meeting intelligence showcase">
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>Flocci Donna in the Flocci Ecosystem</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sibling Products</h3>
+          <p>Accepted commitments flow into <a href="https://projects.flocci.in">Flocci Projects</a>, schedules align with <a href="https://calendar.flocci.in">Flocci Calendar</a>, and deep debriefs pair with <a href="https://notes.flocci.in">Flocci Notes</a> and <a href="https://library.flocci.in">Flocci Library</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Graph &amp; Graph Search</h3>
+          <p>Emits privacy-disciplined <code>donna.meeting.joined</code>, <code>donna.meeting.reported</code>, and <code>commitment@1</code> events (counts and IDs only, never raw transcripts) so <a href="https://search.flocci.in">Flocci Graph Search</a> can track meeting coverage across apps.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Intelligence</h3>
+          <p>Powers two-pass fact extraction, cross-meeting commitment memory, and all six analytical lenses.</p>
+        </div>
+        <div class="card">
+          <h3>Unified Flocci Account &amp; Plans</h3>
+          <p>Start free with 1,000 Founders Gift credits + 500 monthly credits at <a href="https://account.flocci.in/plans">account.flocci.in/plans</a>, with occurrence-scoped billing deduplication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>How Flocci Donna Compares</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Flocci Donna</th>
+            <th>Fireflies.ai</th>
+            <th>Otter.ai</th>
+            <th>Grain</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Synthesis Pipeline</strong></td>
+            <td>Two-pass (facts first, then lens synthesis)</td>
+            <td>Single-pass summary</td>
+            <td>Single-pass summary</td>
+            <td>Clip-based summary</td>
+          </tr>
+          <tr>
+            <td><strong>Cross-Meeting Memory</strong></td>
+            <td>30 open commitments &amp; questions from last 5 calls</td>
+            <td>Topic search</td>
+            <td>Keyword chat</td>
+            <td>Workspace search</td>
+          </tr>
+          <tr>
+            <td><strong>Analytical Lenses</strong></td>
+            <td>6 lenses + on-demand re-analysis</td>
+            <td>Generic templates</td>
+            <td>Fixed format</td>
+            <td>Fixed templates</td>
+          </tr>
+          <tr>
+            <td><strong>Task Continuity</strong></td>
+            <td>Confirmed follow-ups into Flocci Projects</td>
+            <td>Generic task export</td>
+            <td>Basic action items</td>
+            <td>CRM field sync</td>
+          </tr>
+          <tr>
+            <td><strong>Free Starter Credits</strong></td>
+            <td>1,000 Founders Gift + 500 monthly credits</td>
+            <td>Limited free minutes</td>
+            <td>Limited free minutes</td>
+            <td>Limited free meetings</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Powered by <a href="https://flocci.in">Flocci Technologies</a></span>
+      <span>
+        <a href="https://donna.flocci.in">App</a> ·
+        <a href="https://account.flocci.in/plans">Plans</a> ·
+        <a href="https://search.flocci.in">Graph Search</a> ·
+        <a href="https://github.com/heyAfsar/flocci-donna">GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

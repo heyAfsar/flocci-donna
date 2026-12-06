@@ -1,0 +1,25 @@
+# Flocci Donna
+
+> You take the meeting. Donna takes the room.
+
+Flocci Donna (https://donna.flocci.in) is an AI meeting attendee for Google Meet, part of the Flocci Technologies ecosystem (https://flocci.in).
+
+## Canonical Links
+- Live App: https://donna.flocci.in
+- Documentation Site: https://heyafsar.github.io/flocci-donna/
+- Flocci Ecosystem: https://flocci.in
+- Account & Plans: https://account.flocci.in/plans
+- Flocci Graph Search: https://search.flocci.in
+
+## Core Capabilities
+- Automated Google Meet attendance with Google Calendar and ICS sync
+- Per-occurrence attend/skip overrides and manual Send Donna Now dispatch
+- Occurrence-scoped billing deduplication (never charged twice for the same meeting)
+- Clean A/V recording and speaker-attributed transcripts with toggleable timestamps and .txt download
+- Two-pass intelligence pipeline: Pass 1 extracts facts, commitments, decisions, and open questions; Pass 2 pulls up to 30 open commitments and questions from the last 5 meetings
+- Six analytical lenses: Boardroom, Architect, Facilitator, Delivery Desk, Mentor, Dealmaker, with on-demand re-analysis of archived calls
+- Revocable branded share links, PDF and Markdown exports, and post-meeting email delivery
+- Confirmed follow-up undertakings promoted directly into Flocci Projects (projects.flocci.in)
+
+## Pricing
+- Free to start with a Flocci Account: includes 1,000 Founders Gift credits + 500 free monthly credits (https://account.flocci.in/plans).
